@@ -1,0 +1,40 @@
+# ── M.A.X v4 — Python Dependencies ──────────────────────────────────────────
+# Install with:
+#   pip install -r Requirements
+#
+# CUDA note:
+#   For GPU-accelerated Whisper, install PyTorch with CUDA first:
+#   pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu121
+#   Then install faster-whisper:
+#   pip install faster-whisper
+#
+# Windows note:
+#   webrtcvad wheels:  pip install webrtcvad-wheels
+#   wmi (brightness):  pip install wmi pywin32
+#   pycaw (volume):    pip install pycaw comtypes
+
+# ── Audio ─────────────────────────────────────────────────────────────────────
+sounddevice>=0.4.6
+numpy>=1.24.0
+webrtcvad>=2.0.10          # use webrtcvad-wheels on Windows
+
+# ── Speech-to-Text ────────────────────────────────────────────────────────────
+faster-whisper>=1.0.0      # requires torch + CUDA drivers for GPU mode
+
+# ── LLM ───────────────────────────────────────────────────────────────────────
+requests>=2.31.0           # Ollama HTTP API
+
+# ── Text-to-Speech ────────────────────────────────────────────────────────────
+edge-tts>=6.1.9            # Microsoft neural TTS (primary)
+pyttsx3>=2.90              # Offline fallback
+pygame>=2.5.0              # MP3 playback for edge-tts output
+
+# ── Handlers ─────────────────────────────────────────────────────────────────
+youtube-search-python>=1.6.6 # YouTube first-result resolution
+keyboard>=0.13.5           # Media key control for Spotify
+
+# ── Database ──────────────────────────────────────────────────────────────────
+# sqlite3 is part of Python stdlib — no extra install needed
+
+# ── Utilities ─────────────────────────────────────────────────────────────────
+python-dotenv>=1.0.0       # Optional: load .env for config overrides
